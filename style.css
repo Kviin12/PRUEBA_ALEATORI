@@ -1,0 +1,630 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+:root {
+    --primary-color: #00FFFF;
+    --secondary-color: #FF00FF;
+    --bg-color: #0d0d0d;
+    --module-bg: rgba(255, 255, 255, 0.15);
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    background-color: var(--bg-color);
+}
+
+#video-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 0;
+    transform: translateX(-50%) translateY(-50%);
+    background-size: cover;
+    filter: blur(5px) brightness(0.7);
+    transition: filter 1s ease-in-out;
+}
+
+#audio-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#audio-control:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+#intro-text-fragments {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#intro-text-fragments span {
+    filter: blur(3px);
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+/* --- SOLUCIÓN: ESTILOS PARA EL CONTENEDOR DE LA IMAGEN Y BOTONES --- */
+.image-container {
+    background: url("./img/Aleatorio.jpg") no-repeat center center/cover;
+    border-radius: 15px;
+    border: 2px solid var(--primary-color);
+    width: 900px;
+    height: 500px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Empuja el contenido hacia abajo */
+    padding-bottom: 20px; /* Separación de la parte inferior */
+}
+
+.module {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    background: var(--module-bg);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    max-width: 900px;
+    width: 90%;
+    margin: 2rem auto;
+}
+
+.module::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(0, 255, 255, 0.05) 50%, transparent 50%);
+    background-size: 100% 4px;
+    animation: scanlines 0.5s infinite;
+}
+
+@keyframes scanlines {
+    to { background-position: 0 -4px; }
+}
+
+.module.active-module {
+    display: flex;
+    animation: fadeIn 1s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.glitch {
+    position: relative;
+    color: var(--primary-color);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--secondary-color);
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--primary-color);
+    animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); }
+    100% { clip-path: inset(50% 0 50% 0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip-path: inset(80% 0 20% 0); }
+    100% { clip-path: inset(30% 0 70% 0); }
+}
+
+#main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    position: relative;
+}
+
+#main-nav::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.5s ease;
+}
+
+#main-nav:hover::before {
+    transform: scaleX(1);
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--primary-color);
+    padding: 10px 20px;
+    border: 1px solid var(--primary-color);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50px;
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--primary-color);
+}
+
+.nav-item:hover {
+    background-color: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 15px var(--primary-color);
+    transform: scale(1.1);
+}
+
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 50px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    margin-top: 2rem;
+    justify-items: center;
+}
+
+.team-member-card {
+    background: var(--module-bg);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px);
+}
+.team-member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+}
+
+.team-member-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover; /* Mantiene la imagen cubriendo el círculo */
+    /* Añadimos un object-position para centrarlo o ajustarlo, por ejemplo: */
+    object-position: center top; /* O prueba 'center top' si quieres más cabeza, o 'center bottom' para el cuerpo */
+    
+    border-radius: 50%; /* Cambiado a 10px para bordes redondeados pero no completamente circulares */
+    border: 3px solid var(--secondary-color);
+    margin-bottom: 1rem;
+    transition: all 0.5s ease;
+
+    /* AQUI ES DONDE AJUSTAMOS EL TAMAÑO INTERNO */
+    transform: scale(0.85); /* Reduce la imagen al 85% de su tamaño original dentro del círculo */
+    /* Si quieres que al hacer hover la imagen se acerque o vuelva a su tamaño normal: */
+    /* transition: transform 0.5s ease, border-color 0.5s ease; */ /* Asegúrate de que la transición lo incluya */
+}
+.team-member-card:hover img {
+    border-color: var(--primary-color);
+    transform: scale(1); /* Vuelve al tamaño normal al hacer hover */
+}
+
+#service-nodes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    margin: 2rem 0;
+    justify-items: center;
+}
+
+.service-node {
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 1rem;
+}
+
+.service-node::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+    pointer-events: none;
+}
+
+.service-node .node-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px var(--primary-color);
+}
+
+.service-node h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.service-node:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+}
+
+.service-node.active-node {
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 25px var(--secondary-color);
+}
+
+#service-detail {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-top: 2rem;
+    width: 100%;
+    text-align: center;
+    min-height: 250px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(0, 255, 255, 0.2);
+    animation: fadeIn 0.8s ease;
+}
+
+#service-title {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+#service-description {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ddd;
+}
+
+#service-features {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.feature {
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #000;
+    box-shadow: 0 0 15px rgba(0,255,255,0.3);
+    transition: transform 0.3s ease;
+}
+
+.feature:hover {
+    transform: scale(1.1);
+}
+
+.portfolio-item {
+    background: var(--module-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.9);
+}
+.portfolio-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+.portfolio-item:hover img {
+    filter: grayscale(0%);
+}
+
+.portfolio-item h4 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    margin: 0;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+.portfolio-item:hover h4 {
+    transform: translateY(0);
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 500px;
+    width: 100%;
+    margin: 1rem auto;
+}
+
+#contact-form input, #contact-form textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 12px;
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+#contact-form input:focus, #contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px var(--primary-color);
+}
+
+#contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#contact-form button {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#contact-form button:hover {
+    box-shadow: 0 0 15px var(--secondary-color);
+    transform: scale(1.05);
+}
+
+#form-response {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(0, 255, 255, 0.1);
+    border-radius: 5px;
+    display: none;
+    color: var(--primary-color);
+}
+
+#main-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 99;
+}
+
+#main-footer p {
+    font-size: 0.8rem;
+    margin: 0.5rem 0 0;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#social-links-container {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-icon {
+    display: block;
+    color: white;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+.social-icon:hover {
+    transform: translateY(-5px);
+}
+.social-icon[data-social="instagram"]:hover {
+    color: #E1306C;
+}
+.social-icon[data-social="facebook"]:hover {
+    color: #4267B2;
+}
+.social-icon[data-social="tiktok"]:hover {
+    color: #69C9D0;
+    text-shadow: -2px -2px 0 #EE1D52;
+}
+
+/* --- AJUSTES PARA LA PORTADA PRINCIPAL --- */
+
+/* 1. Hacemos que el módulo de inicio no tenga padding ni fondo semitransparente. */
+#home-module {
+    padding: 0;
+    background: none; /* Quitamos el fondo oscuro semitransparente */
+    backdrop-filter: none; /* Quitamos el efecto blur */
+    border: none; /* Quitamos el borde genérico del módulo */
+}
+
+/* 2. Convertimos el .image-container en el contenedor principal visual. */
+#home-module .image-container {
+    width: 100%; /* Hacemos que ocupe todo el ancho del módulo (900px) */
+    height: 500px; /* Mantenemos la altura que ya tenía */
+    
+    /* La siguiente línea es la más importante: aplica la imagen como fondo */
+    background: url("./img/Aleatorio.jpg") no-repeat center center;
+    background-size: cover; /* Asegura que la imagen cubra todo el espacio */
+    
+    /* Mantenemos los estilos para alinear los botones de navegación abajo */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 20px;
+}
+
+/* Botón flotante de WhatsApp con latido */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 2rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    animation: pulse 1.5s infinite; /* 🔥 Animación de latido */
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #25D366;
+    color: #fff;
+}
+
+/* Animación de latido */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+
+/* Asegurar que los inputs sean editables */
+#contact-form input,
+#contact-form textarea {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto !important;
+}
+
+/* Asegurar que el módulo de contacto esté por encima del overlay */
+#contact-module {
+    position: relative;
+    z-index: 10;  /* más alto que #intro-text-fragments */
+}
+
+#contact-form button {
+    cursor: pointer;   /* asegura que se pueda clicar */
+    z-index: 20;       /* aún más alto */
+    position: relative;
+}
+
